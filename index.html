@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Run Start</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding:16px; max-width:720px; margin:auto; }
+    label{display:block;margin-top:12px;font-weight:600}
+    input, select, button { font-size:16px; padding:8px; width:100%; box-sizing:border-box; margin-top:6px;}
+    .row{display:flex; gap:8px}
+    .row > * { flex:1 }
+    .result { margin-top:16px; padding:12px; border-radius:8px; background:#f3f3f3; }
+    small { color:#666 }
+  </style>
+</head>
+<body>
+  <h1>Random Run Start</h1>
+  <p>Enter your fixed home coordinates once (or leave blank and use geolocation to fill them), pick radius and shape, then press Generate.</p>
+
+  <label>Home latitude, longitude</label>
+  <div class="row">
+    <input id="homeLat" placeholder="Latitude (e.g. 55.6761)" />
+    <input id="homeLon" placeholder="Longitude (e.g. 12.5683)" />
+  </div>
+  <small>Tip: Use decimal degrees (positive north/east, negative south/west)</small>
+
+  <label>Or click to fill with your current location</label>
+  <button id="useMyLocation">Use my current GPS location</button>
+
+  <label>Radius in km</label>
+  <input id="radiusKm" type="number" min="0.1" step="0.1" value="2" />
+
+  <label>Shape</label>
+  <select id="shape">
+    <option value="circle">Circle (random point within circle)</option>
+    <option value="square">Square (random point inside the square)</option>
+  </select>
+
+  <label>Precision</label>
+  <select id="precision">
+    <option value="6">6 decimals (default)</option>
+    <option value="5">5 decimals</option>
+    <option value="4">4 decimals</option>
+  </select>
+
+  <div style="margin-top:12px">
+    <button id="generate">Generate random start point</button>
+    <button id="saveHome" style="margin-left:8px">Save home coordinates</button>
+  </div>
+
+  <div class="result" id="result" style="display:none">
+    <div><strong>Latitude:</strong> <span id="outLat"></span></div>
+    <div><strong>Longitude:</strong> <span id="outLon"></span></div>
+    <div style="margin-top:8px">
+      <a id="gmapsLink" href="#" target="_blank">Open in Google Maps</a>
+      <button id="copyBtn" style="margin-left:8px">Copy coords</button>
+    </div>
+    <div style="margin-top:8px"><small id="notes"></small></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
